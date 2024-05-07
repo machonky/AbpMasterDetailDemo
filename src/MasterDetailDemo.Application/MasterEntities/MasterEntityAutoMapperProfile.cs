@@ -8,5 +8,7 @@ public class MasterEntityAutoMapperProfile : Profile
     {
         CreateMap<MasterEntity, MasterEntityDto>();
         CreateMap<CreateUpdateMasterEntityDto, MasterEntity>();
+        CreateMap<DetailEntity, DetailEntityDto>();
+        CreateMap<CreateUpdateDetailEntityDto, DetailEntity>();
     }
 }
