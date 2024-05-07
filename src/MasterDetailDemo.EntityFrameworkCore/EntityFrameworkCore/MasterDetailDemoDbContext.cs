@@ -1,4 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using MasterDetailDemo.MasterEntities;
+using Microsoft.EntityFrameworkCore;
+using System.Reflection.Metadata;
 using Volo.Abp.AuditLogging.EntityFrameworkCore;
 using Volo.Abp.BackgroundJobs.EntityFrameworkCore;
 using Volo.Abp.Data;
@@ -53,6 +55,9 @@ public class MasterDetailDemoDbContext :
 
     #endregion
 
+    public DbSet<MasterEntity> MasterEntities { get; set; }
+    public DbSet<DetailEntity> DetailEntities { get; set; }
+
     public MasterDetailDemoDbContext(DbContextOptions<MasterDetailDemoDbContext> options)
         : base(options)
     {
@@ -75,6 +80,7 @@ public class MasterDetailDemoDbContext :
         builder.ConfigureTenantManagement();
 
         /* Configure your own tables/entities inside here */
+        builder.ApplyConfigurationsFromAssembly(AssemblyReference.Assembly);
 
         //builder.Entity<YourEntity>(b =>
         //{
