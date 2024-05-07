@@ -263,3 +263,4 @@ src/MasterDetailDemo.Blazor.Server.Tiered/Logs/*
 
 # Use abp install-libs to restore.
 **/wwwroot/libs/*
+/src/MasterDetailDemo.DbMigrator/appsettings.secrets.json
