@@ -1,6 +1,8 @@
 ﻿using System.Threading.Tasks;
 using MasterDetailDemo.Localization;
+using MasterDetailDemo.MasterEntities;
 using MasterDetailDemo.MultiTenancy;
+using Volo.Abp.Authorization.Permissions;
 using Volo.Abp.Identity.Web.Navigation;
 using Volo.Abp.SettingManagement.Web.Navigation;
 using Volo.Abp.TenantManagement.Web.Navigation;
@@ -45,6 +47,23 @@ public class MasterDetailDemoMenuContributor : IMenuContributor
 
         administration.SetSubItemOrder(IdentityMenuNames.GroupName, 2);
         administration.SetSubItemOrder(SettingManagementMenuNames.GroupName, 3);
+
+        var dataManagementSubMenu = new ApplicationMenuItem(
+                "MasterDetailDemo",
+                l["Menu:MasterDetailDemo"],
+                icon: "fas fa-database");
+
+        var masterEntitiesSubMenu = new ApplicationMenuItem(
+            "MasterDetailDemo.MasterEntities",
+            l["Menu:MasterEntities"],
+            url: "/MasterEntities",
+            icon: "fas fa-face-grimace"
+        ).RequirePermissions(MasterEntityPermissions.MasterEntities.Default);
+
+        //... Add the new menu to the main collection
+        dataManagementSubMenu.AddItem(masterEntitiesSubMenu);
+
+        context.Menu.AddItem(dataManagementSubMenu);
 
         return Task.CompletedTask;
     }

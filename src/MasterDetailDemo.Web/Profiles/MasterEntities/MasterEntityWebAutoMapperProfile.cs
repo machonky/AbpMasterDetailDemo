@@ -1,0 +1,14 @@
+﻿using AutoMapper;
+using MasterDetailDemo.MasterEntities;
+using MasterDetailDemo.Web.Pages.MasterEntities;
+
+namespace MasterDetailDemo.Web.Profiles.MasterEntities;
+
+public class MasterEntityWebAutoMapperProfile : Profile
+{
+    public MasterEntityWebAutoMapperProfile()
+    {
+        CreateMap<CreateEditMasterEntityViewModel, CreateUpdateMasterEntityDto>();
+        CreateMap<MasterEntityDto, CreateEditMasterEntityViewModel>();
+    }
+}

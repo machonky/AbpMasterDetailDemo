@@ -3,6 +3,18 @@
   "texts": {
     "Menu:Home": "Home",
     "Welcome": "Welcome",
-    "LongWelcomeMessage": "Welcome to the application. This is a startup project based on the ABP framework. For more information, visit abp.io."
+    "LongWelcomeMessage": "Welcome to the application. This is a startup project based on the ABP framework. For more information, visit abp.io.",
+    "Menu:MasterDetailDemo": "Data Management",
+    "Menu:MasterEntities": "MasterEntities",
+    "Button:NewMasterEntity": "New master entity",
+    "Modal:NewMasterEntity": "New master entity",
+    "Msg:MasterEntityDeletionConfirmation": "Are you sure you want to delete this MasterEntity: {0}",
+    "Msg:MasterEntitySuccessfullyDeleted": "MasterEntity successfully deleted!",
+    "Permission:MasterDetailDemo.MasterEntities": "MasterEntity management",
+    "Permission:MasterDetailDemo.MasterEntities.Create": "MasterEntity creation",
+    "Permission:MasterDetailDemo.MasterEntities.Edit": "MasterEntity editing",
+    "Permission:MasterDetailDemo.MasterEntities.Delete": "MasterEntity deletion",
+    "Label:Name": "Name",
+    "Label:Description": "Description"
   }
 }

@@ -13,7 +13,7 @@ public class MasterDetailDemoPermissionDefinitionProvider : PermissionDefinition
         //myGroup.AddPermission(MasterDetailDemoPermissions.MyPermission1, L("Permission:MyPermission1"));
     }
 
-    private static LocalizableString L(string name)
+    protected static LocalizableString L(string name)
     {
         return LocalizableString.Create<MasterDetailDemoResource>(name);
     }
