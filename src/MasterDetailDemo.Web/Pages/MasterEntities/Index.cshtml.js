@@ -67,13 +67,14 @@ $(function () {
         })
     );
 
-    function format(d) {
+    function formatDetail(d) {
         // `d` is the original data object for the row
-        return (`<div>${JSON.stringify(d)}</div>`);
+        return ('<div id="DetailTable-'+d.id+'">'+d.id+'</div>'+`<div>${JSON.stringify(d)}</div>`);
     }
 
     dataTable.on('click', 'td.dt-control', function (e) {
         let tr = e.target.closest('tr');
+        //var tdi = tr.find("i.fa");
         let row = dataTable.row(tr);
 
         if (row.child.isShown()) {
@@ -82,7 +83,7 @@ $(function () {
         }
         else {
             // Open this row
-            row.child(format(row.data())).show();
+            row.child(formatDetail(row.data())).show();
         }
     });
 

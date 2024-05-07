@@ -1,6 +1,18 @@
-/* Your Global Styles */
+﻿/* Your Global Styles */
 
 :root .lpx-brand-logo {
     --lpx-logo: url('/images/logo/leptonx/logo-light.png');
     --lpx-logo-icon: url('/images/logo/leptonx/logo-light-thumbnail.png');
+}
+
+table.dataTable td.dt-control:before {
+    display: inline-block;
+    color: rgba(0, 0, 0, 0.5);
+    background-color: transparent;
+    content: "▶";
+}
+
+table.dataTable tr.dt-hasChild td.dt-control:before {
+    background-color: transparent;
+    content: "▼";
 }
