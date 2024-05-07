@@ -19,6 +19,12 @@ $(function () {
             columnDefs: [
                 /* TODO: Column definitions */
                 {
+                    className: 'dt-control',
+                    orderable: false,
+                    data: null,
+                    defaultContent: ''
+                },
+                {
                     title: l('Actions'),
                     rowAction: {
                         items: [
@@ -60,6 +66,25 @@ $(function () {
             ]
         })
     );
+
+    function format(d) {
+        // `d` is the original data object for the row
+        return (`<div>${JSON.stringify(d)}</div>`);
+    }
+
+    dataTable.on('click', 'td.dt-control', function (e) {
+        let tr = e.target.closest('tr');
+        let row = dataTable.row(tr);
+
+        if (row.child.isShown()) {
+            // This row is already open - close it
+            row.child.hide();
+        }
+        else {
+            // Open this row
+            row.child(format(row.data())).show();
+        }
+    });
 
     editModal.onResult(function () {
         dataTable.ajax.reload();
