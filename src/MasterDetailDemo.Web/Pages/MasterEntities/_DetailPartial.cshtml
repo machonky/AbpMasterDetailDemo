@@ -1,0 +1,26 @@
+﻿
+@using Microsoft.Extensions.Localization
+@using MasterDetailDemo.Localization
+@inject IStringLocalizer<MasterDetailDemoResource> L
+@model MasterDetailDemo.Web.Pages.MasterEntities._DetailPartialModel
+@{
+    Layout = null;
+}
+<abp-card>
+    <abp-card-header>
+        <abp-row>
+            <abp-column size-md="_6">
+                <abp-card-title>@L[$"Details {@Model.MasterRow.Id}"]</abp-card-title>
+            </abp-column>
+            <abp-column size-md="_6" class="text-end">
+                    <abp-button id="NewDetailEntityButton"
+                                text="@L["New Detail Row"].Value"
+                                icon="plus"
+                                button-type="Primary" />
+            </abp-column>
+        </abp-row>
+    </abp-card-header>
+    <abp-card-body>
+        <abp-table id="DetailsTable" striped-rows="true" />
+    </abp-card-body>
+</abp-card>

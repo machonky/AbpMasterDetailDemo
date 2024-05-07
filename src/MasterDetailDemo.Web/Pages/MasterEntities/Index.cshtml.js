@@ -83,7 +83,18 @@ $(function () {
         }
         else {
             // Open this row
-            row.child(formatDetail(row.data())).show();
+            //row.child(formatDetail(row.data())).show();
+            abp.ajax({
+                type: 'GET',
+                url: abp.appPath + 'MasterEntities/Index?handler=Details',
+                data: row.data(),
+                dataType: 'text'
+            }).then(function (result) {
+                //console.log(result);
+                row.child(result).show();
+            }).catch(function (e) {
+                alert(JSON.stringify(e));
+            });
         }
     });
 
