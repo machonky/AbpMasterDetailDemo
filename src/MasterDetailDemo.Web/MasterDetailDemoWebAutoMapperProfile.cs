@@ -8,6 +8,6 @@ public class MasterDetailDemoWebAutoMapperProfile : Profile
     public MasterDetailDemoWebAutoMapperProfile()
     {
         //Define your AutoMapper configuration here for the Web project.
-        CreateMap<MasterEntityDto, MasterRowViewModel>();
+        CreateMap<MasterEntityDto, MasterRowModel>();
     }
 }

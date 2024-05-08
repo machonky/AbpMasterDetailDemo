@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Logging;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 
 namespace MasterDetailDemo.Web.Pages.MasterEntities
 {
@@ -21,12 +22,12 @@ namespace MasterDetailDemo.Web.Pages.MasterEntities
         {
         }
 
-        public PartialViewResult OnGetDetails(MasterEntityDto masterRow) // Why are the details not being sent?
+        public Task<PartialViewResult> OnPostDetailsAsync(MasterRowModel masterRow)
         {
-            return Partial("_DetailPartial", new _DetailPartialModel
+            return Task.FromResult(Partial("_DetailPartial", new _DetailPartialModel
             {
-                MasterRow = ObjectMapper.Map<MasterEntityDto, MasterRowViewModel>(masterRow)
-            });
+                MasterRow = masterRow
+            }));
         }
     }
 }

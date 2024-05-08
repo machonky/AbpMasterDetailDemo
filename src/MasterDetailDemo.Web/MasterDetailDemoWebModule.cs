@@ -39,6 +39,7 @@ using Volo.Abp.UI.Navigation.Urls;
 using Volo.Abp.UI;
 using Volo.Abp.UI.Navigation;
 using Volo.Abp.VirtualFileSystem;
+using MasterDetailDemo.Web.Binding;
 
 namespace MasterDetailDemo.Web;
 
@@ -111,6 +112,10 @@ public class MasterDetailDemoWebModule : AbpModule
         ConfigureNavigationServices();
         ConfigureAutoApiControllers();
         ConfigureSwaggerServices(context.Services);
+
+        context.Services.AddRazorPages().AddMvcOptions(options => {
+            options.ModelBinderProviders.Insert(0, new JsonBodyModelBinderProvider<MasterRowModel>());
+        });
     }
 
     private void ConfigureAuthentication(ServiceConfigurationContext context)
