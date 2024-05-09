@@ -2,23 +2,21 @@ function calcDetailsTableId(id) {
     return 'Details-' + id;
 }
 
-function initializeDetailTable(masterRowData) {
+function initializeDetailTable(mainTable, masterRowData) {
 
     var l = abp.localization.getResource('MasterDetailDemo');
 
-    //var createDetailModal = new abp.ModalManager(abp.appPath + 'MasterEntities/CreateDetailEntityModal');
+    var createDetailModal = new abp.ModalManager(abp.appPath + 'MasterEntities/CreateDetailEntityModal');
 
-    //var editDetailModal = new abp.ModalManager(abp.appPath + 'MasterEntities/EditDetailEntityModal');
+    var editDetailModal = new abp.ModalManager(abp.appPath + 'MasterEntities/EditDetailEntityModal');
 
     var detailTableId = calcDetailsTableId(masterRowData.id);
     abp.log.debug(`Creating detailTable Id: "${detailTableId}"`);
 
-    //var jsonData = JSON.stringify(masterRowData.details);
-    //abp.log.debug(`Detail Data ${jsonData}`);
-
     var detailsTable = $('#' + detailTableId).DataTable(
         abp.libs.datatables.normalizeConfiguration({
             //serverSide: false,
+            saveState: true,
             paging: true,
             order: [[0, "asc"]],
             searching: false,
@@ -33,7 +31,7 @@ function initializeDetailTable(masterRowData) {
                                 text: l('Edit'),
                                 visible: abp.auth.isGranted('MasterDetailDemo.MasterEntities.Edit'),
                                 action: function (data) {
-                                    //editModal.open({ id: data.record.id });
+                                    editDetailModal.open({ id: data.record.id });
                                 }
                             },
                             {
@@ -43,15 +41,12 @@ function initializeDetailTable(masterRowData) {
                                     return l('Msg:DetailEntityDeletionConfirmation', data.record.name)
                                 },
                                 action: function (data) {
-                                    //masterDetailDemo.masterEntities.masterEntity
-                                    //    .delete(data.record.id)
-                                    //    .then(
-                                    //function ()
-                                    {
+                                    masterDetailDemo.masterEntities.masterEntity
+                                        .deleteDetailEntity(data.record.id)
+                                        .then(function () {
                                             abp.notify.info(l('Msg:DetailEntitySuccessfullyDeleted'));
-                                            detailsTable.ajax.reload();
-                                    }
-                                    //);
+                                            mainTable.ajax.reload();
+                                    });
                                 }
                             }
                         ]
@@ -71,12 +66,17 @@ function initializeDetailTable(masterRowData) {
         })
     );
 
-    //editDetailModal.onResult(function () {
-    //    detailsTable.ajax.reload();
-    //});
+    editDetailModal.onResult(function () {
+        mainTable.ajax.reload();
+    });
 
-    //createDetailModal.onResult(function () {
-    //    detailsTable.ajax.reload();
-    //});
+    createDetailModal.onResult(function () {
+        mainTable.ajax.reload();
+    });
+
+    $('#NewDetailEntityButton').click(function (e) {
+        e.preventDefault();
+        createDetailModal.open({ masterId: masterRowData.id });
+    });
 
 }

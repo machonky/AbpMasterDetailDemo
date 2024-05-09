@@ -10,5 +10,7 @@ public class MasterEntityWebAutoMapperProfile : Profile
     {
         CreateMap<CreateEditMasterEntityViewModel, CreateUpdateMasterEntityDto>();
         CreateMap<MasterEntityDto, CreateEditMasterEntityViewModel>();
+        CreateMap<CreateEditDetailEntityViewModel, CreateUpdateDetailEntityDto>();
+        CreateMap<DetailEntityDto, CreateEditDetailEntityViewModel>();
     }
 }

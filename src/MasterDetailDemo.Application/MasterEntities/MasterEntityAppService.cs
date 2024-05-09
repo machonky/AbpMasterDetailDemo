@@ -13,10 +13,37 @@ public class MasterEntityAppService
     : CrudAppService<MasterEntity, MasterEntityDto, Guid, PagedAndSortedResultRequestDto, CreateUpdateMasterEntityDto>
     , IMasterEntityAppService
 {
+    private readonly IRepository<DetailEntity, Guid> detailRepository;
 
-    public MasterEntityAppService(IRepository<MasterEntity, Guid> repository)
+    public MasterEntityAppService(IRepository<MasterEntity, Guid> repository, IRepository<DetailEntity, Guid> detailRepository)
         : base(repository)
-    { }
+    {
+        this.detailRepository = detailRepository;
+    }
+
+    public async Task<DetailEntityDto> GetDetailEntityAsync(Guid id)
+    {
+        return ObjectMapper.Map<DetailEntity, DetailEntityDto>(await detailRepository.GetAsync(id));
+    }
+
+    public async Task CreateDetailEntityAsync(Guid masterId, CreateUpdateDetailEntityDto newDetailEntity)
+    {
+        var newEntity = ObjectMapper.Map<CreateUpdateDetailEntityDto, DetailEntity>(newDetailEntity);
+        newEntity.MasterId = masterId;
+        await detailRepository.InsertAsync(newEntity);
+    }
+
+    public async Task DeleteDetailEntityAsync(Guid id)
+    {
+        await detailRepository.DeleteAsync(id);
+    }
+
+    public async Task UpdateDetailEntityAsync(Guid id, CreateUpdateDetailEntityDto detailUpdateEntity)
+    {
+        var detailEntity = await detailRepository.GetAsync(id);
+        detailUpdateEntity.MasterId = detailEntity.MasterId;
+        ObjectMapper.Map(detailUpdateEntity, detailEntity);
+    }
 
     public async override Task<PagedResultDto<MasterEntityDto>> GetListAsync(PagedAndSortedResultRequestDto input)
     {
@@ -34,5 +61,4 @@ public class MasterEntityAppService
 
         return new PagedResultDto<MasterEntityDto>(count, ObjectMapper.Map<List<MasterEntity>, List<MasterEntityDto>>(masterRows));
     }
-
 }

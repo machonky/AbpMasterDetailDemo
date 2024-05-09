@@ -15,6 +15,11 @@
     "Permission:MasterDetailDemo.MasterEntities.Edit": "MasterEntity editing",
     "Permission:MasterDetailDemo.MasterEntities.Delete": "MasterEntity deletion",
     "Label:Name": "Name",
-    "Label:Description": "Description"
+    "Label:Description": "Description",
+    "Button:NewDetailEntity": "New detail entity",
+    "Modal:NewDetailEntity": "New detail entity",
+    "Msg:DetailEntityDeletionConfirmation": "Are you sure you want to delete this DetailEntity: {0}",
+    "Msg:DetailEntitySuccessfullyDeleted": "DetailEntity successfully deleted!"
+
   }
 }

@@ -4,10 +4,10 @@ using Volo.Abp.Application.Dtos;
 
 namespace MasterDetailDemo.MasterEntities;
 
-public class MasterEntityDto : AuditedEntityDto<Guid>
+public class MasterEntityDto : EntityDto<Guid>
 {
     public string Name { get; set; }
-    public string? Description { get; set; }
+    public string Description { get; set; }
 
     public List<DetailEntityDto> Details { get; set; } = new List<DetailEntityDto>();
 }

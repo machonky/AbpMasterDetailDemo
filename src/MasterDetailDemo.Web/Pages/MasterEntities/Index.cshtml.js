@@ -7,15 +7,17 @@ $(function () {
 
     var editModal = new abp.ModalManager(abp.appPath + 'MasterEntities/EditMasterEntityModal');
 
+    var masterEntityService = masterDetailDemo.masterEntities.masterEntity;
+
     var dataTable = $('#MasterEntitiesTable').DataTable(
         abp.libs.datatables.normalizeConfiguration({
+            saveState: true,
             serverSide: true,
             paging: true,
             order: [[2, "asc"]],
             searching: false,
             scrollX: true,
-            ajax: abp.libs.datatables.createAjax(
-                masterDetailDemo.masterEntities.masterEntity.getList),
+            ajax: abp.libs.datatables.createAjax(masterEntityService.getList),
             columnDefs: [
                 /* TODO: Column definitions */
                 { // Row detail expander column
@@ -42,7 +44,7 @@ $(function () {
                                     return l('Msg:MasterEntityDeletionConfirmation', data.record.name)
                                 },
                                 action: function (data) {
-                                    masterDetailDemo.masterEntities.masterEntity
+                                    masterEntityService
                                         .delete(data.record.id)
                                         .then(function () {
                                             abp.notify.info(l('Msg:MasterEntitySuccessfullyDeleted'));
@@ -90,15 +92,13 @@ $(function () {
             })
             .then(result => {
                 row.child(result).show(); // Render the child data container
-                //abp.log.debug(JSON.stringify(row.data()));
 
                 // Build the child datatable
-                initializeDetailTable(row.data());
+                initializeDetailTable( dataTable, row.data());
             })
-            //.catch(function (e) {
-            //    alert(JSON.stringify(e));
-            //})
-                ;
+            .catch(function (e) {
+                alert(JSON.stringify(e));
+            });
         }
     });
 
