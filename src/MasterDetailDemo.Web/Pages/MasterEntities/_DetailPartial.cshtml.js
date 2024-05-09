@@ -13,8 +13,8 @@ function initializeDetailTable(masterRowData) {
     var detailTableId = calcDetailsTableId(masterRowData.id);
     abp.log.debug(`Creating detailTable Id: "${detailTableId}"`);
 
-    var jsonData = JSON.stringify(masterRowData.details);
-    abp.log.debug(`Detail Data ${jsonData}`);
+    //var jsonData = JSON.stringify(masterRowData.details);
+    //abp.log.debug(`Detail Data ${jsonData}`);
 
     var detailsTable = $('#' + detailTableId).DataTable(
         abp.libs.datatables.normalizeConfiguration({
