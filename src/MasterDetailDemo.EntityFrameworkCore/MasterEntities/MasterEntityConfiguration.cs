@@ -15,7 +15,7 @@ public class MasterEntityConfiguration : IEntityTypeConfiguration<MasterEntity>
 
         builder
             .HasMany(a => a.Details)
-            .WithOne()
+            .WithOne(x => x.Master)
             .HasForeignKey(x => x.MasterId);
     }
 }

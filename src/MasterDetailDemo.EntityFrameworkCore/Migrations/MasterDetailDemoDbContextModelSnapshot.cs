@@ -32,9 +32,6 @@ namespace MasterDetailDemo.Migrations
                     b.Property<string>("Description")
                         .HasColumnType("text");
 
-                    b.Property<Guid>("MasterEntityId")
-                        .HasColumnType("uuid");
-
                     b.Property<Guid>("MasterId")
                         .HasColumnType("uuid");
 
@@ -47,8 +44,6 @@ namespace MasterDetailDemo.Migrations
                         .HasColumnName("TenantId");
 
                     b.HasKey("Id");
-
-                    b.HasIndex("MasterEntityId");
 
                     b.HasIndex("MasterId");
 
@@ -1865,19 +1860,13 @@ namespace MasterDetailDemo.Migrations
 
             modelBuilder.Entity("MasterDetailDemo.MasterEntities.DetailEntity", b =>
                 {
-                    b.HasOne("MasterDetailDemo.MasterEntities.MasterEntity", "MasterEntity")
-                        .WithMany()
-                        .HasForeignKey("MasterEntityId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("MasterDetailDemo.MasterEntities.MasterEntity", null)
+                    b.HasOne("MasterDetailDemo.MasterEntities.MasterEntity", "Master")
                         .WithMany("Details")
                         .HasForeignKey("MasterId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("MasterEntity");
+                    b.Navigation("Master");
                 });
 
             modelBuilder.Entity("Volo.Abp.AuditLogging.AuditLogAction", b =>
