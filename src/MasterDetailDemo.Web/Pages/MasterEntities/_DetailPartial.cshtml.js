@@ -45,7 +45,7 @@ function initializeDetailTable(mainTable, masterRowData) {
                                         .deleteDetailEntity(data.record.id)
                                         .then(function () {
                                             abp.notify.info(l('Msg:DetailEntitySuccessfullyDeleted'));
-                                            mainTable.ajax.reload();
+                                            mainTable.ajax.reloadEx();
                                     });
                                 }
                             }
@@ -67,11 +67,11 @@ function initializeDetailTable(mainTable, masterRowData) {
     );
 
     editDetailModal.onResult(function () {
-        mainTable.ajax.reload();
+        mainTable.ajax.reloadEx();
     });
 
     createDetailModal.onResult(function () {
-        mainTable.ajax.reload();
+        mainTable.ajax.reloadEx();
     });
 
     $('#NewDetailEntityButton').click(function (e) {

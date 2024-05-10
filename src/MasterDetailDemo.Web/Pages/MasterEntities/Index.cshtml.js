@@ -17,6 +17,9 @@ $(function () {
             order: [[2, "asc"]],
             searching: false,
             scrollX: true,
+            createdRow: function (row, data, dataIndex) {
+                $(row).attr('id', data.id);
+            },
             ajax: abp.libs.datatables.createAjax(masterEntityService.getList),
             columnDefs: [
                 /* TODO: Column definitions */
@@ -48,7 +51,7 @@ $(function () {
                                         .delete(data.record.id)
                                         .then(function () {
                                             abp.notify.info(l('Msg:MasterEntitySuccessfullyDeleted'));
-                                            dataTable.ajax.reload();
+                                            dataTable.ajax.reloadEx();
                                         });
                                 }
                             }
@@ -94,20 +97,21 @@ $(function () {
                 row.child(result).show(); // Render the child data container
 
                 // Build the child datatable
-                initializeDetailTable( dataTable, row.data());
+                initializeDetailTable(dataTable, row.data());
             })
             .catch(function (e) {
                 alert(JSON.stringify(e));
             });
         }
+
     });
 
     editModal.onResult(function () {
-        dataTable.ajax.reload();
+        dataTable.ajax.reloadEx();
     });
 
     createModal.onResult(function () {
-        dataTable.ajax.reload();
+        dataTable.ajax.reloadEx();
     });
 
     $('#NewMasterEntityButton').click(function (e) {
