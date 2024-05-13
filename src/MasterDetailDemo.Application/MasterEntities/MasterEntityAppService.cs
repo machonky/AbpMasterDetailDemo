@@ -30,9 +30,9 @@ public class MasterEntityAppService
     public async Task<PagedResultDto<DetailEntityDto>> GetDetailEntityListAsync(DetailEntityListRequestDto input)
     {
         IQueryable<DetailEntity> queryable = await detailRepository.GetQueryableAsync();
-        if (input.MasterId != null) 
+        if (input.MasterId.HasValue) 
         {
-            queryable.Where(d => d.MasterId == input.MasterId);
+            queryable = queryable.Where(d => d.MasterId == input.MasterId.Value);
         }
 
         queryable = queryable
