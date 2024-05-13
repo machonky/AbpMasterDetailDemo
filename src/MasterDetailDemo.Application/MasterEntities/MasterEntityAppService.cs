@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Volo.Abp.Application.Dtos;
 using Volo.Abp.Application.Services;
 using Volo.Abp.Domain.Repositories;
+using Volo.Abp.ObjectMapping;
 
 namespace MasterDetailDemo.MasterEntities;
 
@@ -24,6 +25,26 @@ public class MasterEntityAppService
     public async Task<DetailEntityDto> GetDetailEntityAsync(Guid id)
     {
         return ObjectMapper.Map<DetailEntity, DetailEntityDto>(await detailRepository.GetAsync(id));
+    }
+
+    public async Task<PagedResultDto<DetailEntityDto>> GetDetailEntityListAsync(DetailEntityListRequestDto input)
+    {
+        IQueryable<DetailEntity> queryable = await detailRepository.GetQueryableAsync();
+        if (input.MasterId != null) 
+        {
+            queryable.Where(d => d.MasterId == input.MasterId);
+        }
+
+        queryable = queryable
+            .Skip(input.SkipCount)
+            .Take(input.MaxResultCount)
+            .OrderBy(input.Sorting ?? nameof(DetailEntity.Name));
+
+        var detailRows = await AsyncExecuter.ToListAsync(queryable);
+
+        var count = await detailRepository.GetCountAsync();
+
+        return new PagedResultDto<DetailEntityDto>(count, ObjectMapper.Map<List<DetailEntity>, List<DetailEntityDto>>(detailRows));
     }
 
     public async Task CreateDetailEntityAsync(Guid masterId, CreateUpdateDetailEntityDto newDetailEntity)
