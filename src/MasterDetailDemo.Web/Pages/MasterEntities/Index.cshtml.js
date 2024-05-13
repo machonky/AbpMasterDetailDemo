@@ -1,5 +1,6 @@
 $(function () {
     abp.log.debug('MasterEntities/Index.cshtml.js initialized!');
+    abp.log.debug(`Current Culture: ${abp.localization.currentCulture.name}`);
 
     var l = abp.localization.getResource('MasterDetailDemo');
 
@@ -67,6 +68,15 @@ $(function () {
                     "title": l('Label:Description'),
                     "data": "description",
                     "orderable": true
+                },
+                {
+                    "title": l('Label:CreationTime'),
+                    "data": "creationTime",
+                    render: function (data) {
+                        return luxon.DateTime.fromISO(data, {
+                                locale: abp.localization.currentCulture.name
+                        }).toLocaleString(luxon.DateTime.DATETIME_FULL);
+                    }                    
                 }
             ]
         })
