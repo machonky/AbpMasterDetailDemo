@@ -13,7 +13,7 @@
                 <abp-card-title>@L[$"Details for {@Model.MasterRow.Name}"]</abp-card-title>
             </abp-column>
             <abp-column size-md="_6" class="text-end">
-                <abp-button id="NewDetailEntityButton"
+                <abp-button id=@($"NewDetail-{@Model.MasterRow.Id}")
                             text="@L["New Detail Row"].Value"
                             icon="plus"
                             button-type="Primary" />

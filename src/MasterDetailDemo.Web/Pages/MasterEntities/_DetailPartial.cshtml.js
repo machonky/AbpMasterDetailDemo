@@ -13,15 +13,23 @@ function initializeDetailTable(mainTable, masterRowData) {
     var detailTableId = calcDetailsTableId(masterRowData.id);
     abp.log.debug(`Creating detailTable Id: "${detailTableId}"`);
 
+    var masterEntityService = masterDetailDemo.masterEntities.masterEntity;
+
+    function getMasterIdFilter(requestData, dataTableSettings) {
+        return {
+            "masterId" : masterRowData.id
+        };
+    };
+
     var detailsTable = $('#' + detailTableId).DataTable(
         abp.libs.datatables.normalizeConfiguration({
-            //serverSide: false,
+            serverSide: true,
             saveState: true,
             paging: true,
             order: [[0, "asc"]],
             searching: false,
             scrollX: true,
-            data: masterRowData.details,
+            ajax: abp.libs.datatables.createAjax(masterEntityService.getDetailEntityList, getMasterIdFilter),
             columnDefs: [
                 {
                     title: l('Actions'),
@@ -45,7 +53,7 @@ function initializeDetailTable(mainTable, masterRowData) {
                                         .deleteDetailEntity(data.record.id)
                                         .then(function () {
                                             abp.notify.info(l('Msg:DetailEntitySuccessfullyDeleted'));
-                                            mainTable.ajax.reloadEx();
+                                            detailsTable.ajax.reloadEx();
                                     });
                                 }
                             }
@@ -67,14 +75,14 @@ function initializeDetailTable(mainTable, masterRowData) {
     );
 
     editDetailModal.onResult(function () {
-        mainTable.ajax.reloadEx();
+        detailsTable.ajax.reloadEx();
     });
 
     createDetailModal.onResult(function () {
-        mainTable.ajax.reloadEx();
+        detailsTable.ajax.reloadEx();
     });
 
-    $('#NewDetailEntityButton').click(function (e) {
+    $(`#NewDetail-${masterRowData.id}`).click(function (e) {
         e.preventDefault();
         createDetailModal.open({ masterId: masterRowData.id });
     });
