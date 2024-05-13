@@ -24,11 +24,15 @@ public class MasterEntityAppService
 
     public async Task<DetailEntityDto> GetDetailEntityAsync(Guid id)
     {
+        await CheckGetPolicyAsync();
+
         return ObjectMapper.Map<DetailEntity, DetailEntityDto>(await detailRepository.GetAsync(id));
     }
 
     public async Task<PagedResultDto<DetailEntityDto>> GetDetailEntityListAsync(DetailEntityListRequestDto input)
     {
+        await CheckGetListPolicyAsync();
+
         IQueryable<DetailEntity> queryable = await detailRepository.GetQueryableAsync();
         if (input.MasterId.HasValue) 
         {
@@ -49,6 +53,8 @@ public class MasterEntityAppService
 
     public async Task CreateDetailEntityAsync(Guid masterId, CreateUpdateDetailEntityDto newDetailEntity)
     {
+        await CheckCreatePolicyAsync();
+
         var newEntity = ObjectMapper.Map<CreateUpdateDetailEntityDto, DetailEntity>(newDetailEntity);
         newEntity.MasterId = masterId;
         await detailRepository.InsertAsync(newEntity);
@@ -56,11 +62,15 @@ public class MasterEntityAppService
 
     public async Task DeleteDetailEntityAsync(Guid id)
     {
+        await CheckDeletePolicyAsync();
+
         await detailRepository.DeleteAsync(id);
     }
 
     public async Task UpdateDetailEntityAsync(Guid id, CreateUpdateDetailEntityDto detailUpdateEntity)
     {
+        await CheckUpdatePolicyAsync();
+
         var detailEntity = await detailRepository.GetAsync(id);
         detailUpdateEntity.MasterId = detailEntity.MasterId;
         ObjectMapper.Map(detailUpdateEntity, detailEntity);
@@ -68,8 +78,9 @@ public class MasterEntityAppService
 
     public async override Task<PagedResultDto<MasterEntityDto>> GetListAsync(PagedAndSortedResultRequestDto input)
     {
-        IQueryable<MasterEntity> queryable = await Repository
-            .WithDetailsAsync(x => x.Details);
+        await CheckGetListPolicyAsync();
+
+        IQueryable<MasterEntity> queryable = await Repository.GetQueryableAsync();
 
         queryable = queryable
             .Skip(input.SkipCount)
