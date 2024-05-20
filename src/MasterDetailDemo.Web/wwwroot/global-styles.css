@@ -5,14 +5,13 @@
     --lpx-logo-icon: url('/images/logo/leptonx/logo-light-thumbnail.png');
 }
 
+/* Override the default content for the row expander icons */
 table.dataTable td.dt-control:before {
-    display: inline-block;
-    color: rgba(0, 0, 0, 0.5);
-    background-color: transparent;
-    content: "▶";
+    content: "";
+    display: none;
 }
 
 table.dataTable tr.dt-hasChild td.dt-control:before {
-    background-color: transparent;
-    content: "▼";
+    content: "";
+    display: none;
 }

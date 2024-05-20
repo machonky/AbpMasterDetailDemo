@@ -86,5 +86,4 @@ function initializeDetailTable(mainTable, masterRowData) {
         e.preventDefault();
         createDetailModal.open({ masterId: masterRowData.id });
     });
-
 }

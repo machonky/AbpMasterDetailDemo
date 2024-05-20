@@ -28,7 +28,7 @@ $(function () {
                     className: 'dt-control',
                     orderable: false,
                     data: null,
-                    defaultContent: ''
+                    defaultContent: '<i class="fa fa-chevron-right" aria-hidden="true"></i>'
                 },
                 {
                     title: l('Actions'),
@@ -94,6 +94,9 @@ $(function () {
         if (row.child.isShown()) {
             // This row is already open - close it
             row.child.hide();
+            $(tr).find('td.dt-control i')
+                .removeClass('fa-chevron-down')
+                .addClass('fa-chevron-right');
         }
         else {
             // Open this row
@@ -105,6 +108,9 @@ $(function () {
             })
             .then(result => {
                 row.child(result).show(); // Render the child data container
+                $(tr).find('td.dt-control i')
+                    .removeClass('fa-chevron-right')
+                    .addClass('fa-chevron-down');
 
                 // Build the child datatable
                 initializeDetailTable(dataTable, row.data());
