@@ -82,11 +82,6 @@ $(function () {
         })
     );
 
-    function formatDetail(d) {
-        // `d` is the original data object for the row
-        return ('<p>Loading...</p><div id="DetailTable-' + d.id + '">' + d.id + '</div>' + `<div>${JSON.stringify(d)}</div>`);
-    }
-
     dataTable.on('click', 'td.dt-control', function (e) {
         var tr = e.target.closest('tr');
         var row = dataTable.row(tr);
