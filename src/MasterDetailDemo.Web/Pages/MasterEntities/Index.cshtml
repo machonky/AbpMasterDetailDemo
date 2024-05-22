@@ -12,9 +12,16 @@
 @using Microsoft.Extensions.Localization
 @using MasterDetailDemo.Localization
 @using Microsoft.AspNetCore.Authorization
+@using Volo.Abp.AspNetCore.Mvc.UI.Layout
 @model IndexModel
 @inject IStringLocalizer<MasterDetailDemoResource> L
 @inject IAuthorizationService AuthorizationService
+@inject IPageLayout PageLayout
+@{
+    PageLayout.Content.Title = L["Master Entities"].Value;
+    PageLayout.Content.BreadCrumb.Add(L["Menu:MasterDetailDemo"].Value);
+    PageLayout.Content.MenuItemName = "MasterDetailDemo.MasterEntities";
+}
 @section scripts
 {
     <abp-script src="/Pages/MasterEntities/_DetailPartial.cshtml.js" />
