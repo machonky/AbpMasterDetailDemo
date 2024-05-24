@@ -2,15 +2,13 @@
 @using Microsoft.AspNetCore.Mvc.Localization
 @using MasterDetailDemo.Localization
 @using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Modal
-@model MasterDetailDemo.Web.Pages.MasterEntities.CreateDetailEntityModalModel
+@model MasterDetailDemo.Web.Pages.MasterEntities.Components.DetailEntities.CreateDetailEntityModalModel
 @inject IHtmlLocalizer<MasterDetailDemoResource> L
-
 @{
     Layout = null;
 }
-
 <abp-dynamic-form abp-model="DetailEntity"
-                  asp-page="/MasterEntities/CreateDetailEntityModal">
+                  asp-page="/MasterEntities/Components/DetailEntities/CreateDetailEntityModal">
     <abp-modal>
         <abp-modal-header title="@L["Modal:NewDetailEntity"].Value"></abp-modal-header>
         <abp-modal-body>

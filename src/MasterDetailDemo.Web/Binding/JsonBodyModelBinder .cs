@@ -30,7 +30,7 @@ public class JsonBodyModelBinder : IModelBinder
                 var options = new JsonSerializerOptions
                 {
                     PropertyNameCaseInsensitive = true, // Ignore case when matching JSON properties to C# properties
-                    IgnoreNullValues = true            // Ignore null values in JSON output
+                    //IgnoreNullValues = true            // Ignore null values in JSON output
                 };
                 var model = JsonSerializer.Deserialize(body, bindingContext.ModelType, options);
                 bindingContext.Result = ModelBindingResult.Success(model);

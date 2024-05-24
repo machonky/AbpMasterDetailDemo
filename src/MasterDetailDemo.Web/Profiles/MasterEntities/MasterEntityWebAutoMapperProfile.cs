@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using MasterDetailDemo.MasterEntities;
 using MasterDetailDemo.Web.Pages.MasterEntities;
+using MasterDetailDemo.Web.Pages.MasterEntities.Components.DetailEntities;
 
 namespace MasterDetailDemo.Web.Profiles.MasterEntities;
 

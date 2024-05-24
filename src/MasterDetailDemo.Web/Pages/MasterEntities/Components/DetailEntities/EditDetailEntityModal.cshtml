@@ -2,7 +2,7 @@
 @using Microsoft.AspNetCore.Mvc.Localization
 @using MasterDetailDemo.Localization
 @using Volo.Abp.AspNetCore.Mvc.UI.Bootstrap.TagHelpers.Modal
-@model MasterDetailDemo.Web.Pages.MasterEntities.EditDetailEntityModalModel
+@model MasterDetailDemo.Web.Pages.MasterEntities.Components.DetailEntities.EditDetailEntityModalModel
 @inject IHtmlLocalizer<MasterDetailDemoResource> L
 
 @{
@@ -10,7 +10,7 @@
 }
 
 <abp-dynamic-form abp-model="DetailEntity"
-                  asp-page="/MasterEntities/EditDetailEntityModal">
+                  asp-page="/MasterEntities/Components/DetailEntities/EditDetailEntityModal">
     <abp-modal>
         <abp-modal-header title="@Model.DetailEntity.Name"></abp-modal-header>
         <abp-modal-body>

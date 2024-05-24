@@ -7,7 +7,7 @@ using System.Linq;
 using MasterDetailDemo.MasterEntities;
 using Volo.Abp.ObjectMapping;
 
-namespace MasterDetailDemo.Web.Pages.MasterEntities;
+namespace MasterDetailDemo.Web.Pages.MasterEntities.Components.DetailEntities;
 
 public class EditDetailEntityModalModel : MasterDetailDemoPageModel
 {

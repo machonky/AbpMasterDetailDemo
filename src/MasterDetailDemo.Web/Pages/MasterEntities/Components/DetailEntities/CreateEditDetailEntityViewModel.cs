@@ -1,7 +1,7 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
 
-namespace MasterDetailDemo.Web.Pages.MasterEntities;
+namespace MasterDetailDemo.Web.Pages.MasterEntities.Components.DetailEntities;
 
 public class CreateEditDetailEntityViewModel
 {

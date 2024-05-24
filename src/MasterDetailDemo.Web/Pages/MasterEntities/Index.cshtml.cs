@@ -1,9 +1,11 @@
 using MasterDetailDemo.MasterEntities;
+using MasterDetailDemo.Web.Pages.MasterEntities.Components.DetailEntities;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.Extensions.Logging;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Volo.Abp.SettingManagement.Web.Pages.SettingManagement;
 
 namespace MasterDetailDemo.Web.Pages.MasterEntities
 {
@@ -22,12 +24,9 @@ namespace MasterDetailDemo.Web.Pages.MasterEntities
         {
         }
 
-        public Task<PartialViewResult> OnPostDetailsAsync(MasterRowModel masterRow)
+        public virtual async Task<IActionResult> OnPostDetailsAsync(MasterRowModel masterRow)
         {
-            return Task.FromResult(Partial("_DetailPartial", new _DetailPartialModel
-            {
-                MasterRow = masterRow
-            }));
+            return ViewComponent(typeof(DetailViewComponent), masterRow);
         }
     }
 }

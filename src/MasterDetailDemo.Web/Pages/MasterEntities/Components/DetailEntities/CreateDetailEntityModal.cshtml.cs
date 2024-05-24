@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 using Volo.Abp.ObjectMapping;
 using System;
 
-namespace MasterDetailDemo.Web.Pages.MasterEntities;
+namespace MasterDetailDemo.Web.Pages.MasterEntities.Components.DetailEntities;
 
 public class CreateDetailEntityModalModel : MasterDetailDemoPageModel
 {

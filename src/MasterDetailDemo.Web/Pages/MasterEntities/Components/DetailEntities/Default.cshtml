@@ -2,10 +2,11 @@
 @using Microsoft.Extensions.Localization
 @using MasterDetailDemo.Localization
 @inject IStringLocalizer<MasterDetailDemoResource> L
-@model MasterDetailDemo.Web.Pages.MasterEntities._DetailPartialModel
+@model MasterDetailDemo.Web.Pages.MasterEntities.Components.DetailEntities.DetailViewComponent
 @{
     Layout = null;
 }
+<abp-script src="/Pages/MasterEntities/Components/DetailEntities/Default.cshtml.js" />
 <abp-card>
     <abp-card-header>
         <abp-row>

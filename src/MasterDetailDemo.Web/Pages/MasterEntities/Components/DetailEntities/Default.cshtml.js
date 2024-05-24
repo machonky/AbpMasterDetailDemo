@@ -6,9 +6,9 @@ function initializeDetailTable(mainTable, masterRowData) {
 
     var l = abp.localization.getResource('MasterDetailDemo');
 
-    var createDetailModal = new abp.ModalManager(abp.appPath + 'MasterEntities/CreateDetailEntityModal');
+    var createDetailModal = new abp.ModalManager(abp.appPath + 'MasterEntities/Components/DetailEntities/CreateDetailEntityModal');
 
-    var editDetailModal = new abp.ModalManager(abp.appPath + 'MasterEntities/EditDetailEntityModal');
+    var editDetailModal = new abp.ModalManager(abp.appPath + 'MasterEntities/Components/DetailEntities/EditDetailEntityModal');
 
     var detailTableId = calcDetailsTableId(masterRowData.id);
     abp.log.debug(`Creating detailTable Id: "${detailTableId}"`);

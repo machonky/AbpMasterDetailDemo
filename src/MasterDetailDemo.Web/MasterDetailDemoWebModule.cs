@@ -113,7 +113,8 @@ public class MasterDetailDemoWebModule : AbpModule
         ConfigureAutoApiControllers();
         ConfigureSwaggerServices(context.Services);
 
-        context.Services.AddRazorPages().AddMvcOptions(options => {
+        context.Services.AddRazorPages().AddMvcOptions(options =>
+        {
             options.ModelBinderProviders.Insert(0, new JsonBodyModelBinderProvider<MasterRowModel>());
         });
     }
