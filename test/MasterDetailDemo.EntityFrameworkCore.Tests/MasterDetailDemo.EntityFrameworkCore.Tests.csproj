@@ -11,11 +11,11 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\MasterDetailDemo.EntityFrameworkCore\MasterDetailDemo.EntityFrameworkCore.csproj" />
     <ProjectReference Include="..\MasterDetailDemo.Application.Tests\MasterDetailDemo.Application.Tests.csproj" />
-    <PackageReference Include="Volo.Abp.EntityFrameworkCore.Sqlite" Version="8.1.1" />
+    <PackageReference Include="Volo.Abp.EntityFrameworkCore.Sqlite" Version="9.2.0" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
   </ItemGroup>
 
 </Project>

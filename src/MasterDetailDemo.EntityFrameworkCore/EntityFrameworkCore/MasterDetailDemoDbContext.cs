@@ -58,7 +58,9 @@ public class MasterDetailDemoDbContext :
     public DbSet<MasterEntity> MasterEntities { get; set; }
     public DbSet<DetailEntity> DetailEntities { get; set; }
 
-    public MasterDetailDemoDbContext(DbContextOptions<MasterDetailDemoDbContext> options)
+	public DbSet<IdentitySession> Sessions { get; set; }
+
+	public MasterDetailDemoDbContext(DbContextOptions<MasterDetailDemoDbContext> options)
         : base(options)
     {
 
